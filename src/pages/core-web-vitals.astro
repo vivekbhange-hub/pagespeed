@@ -1,0 +1,54 @@
+---
+// A plain-English guide to Core Web Vitals. Thresholds come from src/lib/cwv.js, the same numbers the checker uses.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+import { METRICS, format } from '../lib/cwv.js';
+
+const title = 'Core Web Vitals Explained: LCP, INP and CLS | Page Speed Check';
+const description = 'What LCP, INP and CLS mean in plain English, the thresholds for good and poor, how Google measures them, and the usual fixes for each.';
+const fixes = {
+  lcp: ['Serve the main image in a modern format (AVIF or WebP) at the size it is shown, and give it fetchpriority="high".', 'Do not lazy-load the image at the top of the page.', 'Cut server response time with caching or a CDN.', 'Remove render-blocking CSS and scripts from the top of the page.'],
+  inp: ['Break up long JavaScript tasks so the browser can respond between them.', 'Load third-party scripts (chat widgets, trackers) later, or remove ones you do not need.', 'Avoid doing heavy work in click and input handlers; show feedback first, work after.'],
+  cls: ['Give every image, video and embed a width and height (or aspect-ratio) so space is reserved.', 'Do not insert banners or ads above content that is already showing.', 'Use font-display: optional or matched fallback fonts so text does not jump when web fonts load.'],
+};
+const ld = [{ '@type': 'TechArticle', headline: 'Core Web Vitals explained: LCP, INP and CLS', description, url: `${SITE.origin}/core-web-vitals/`, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl }, dateModified: SITE.updated }];
+---
+<Base title={title} description={description} jsonLd={ld}>
+  <div class="narrow">
+    <header class="page-head">
+      <h1>Core Web Vitals in plain English</h1>
+      <p class="lede">Three numbers Google uses to judge how a page feels to real people: how fast it shows up, how quickly it reacts, and how steady it is while loading.</p>
+    </header>
+    <div class="prose">
+      <h2>The thresholds</h2>
+      <p>Each is measured at the 75th percentile: three out of four visits must be at least this good.</p>
+      <div class="table-wrap">
+        <table class="thresholds">
+          <thead><tr><th>Metric</th><th>Good</th><th>Needs improvement</th><th>Poor</th></tr></thead>
+          <tbody>
+            {Object.entries(METRICS).map(([k, m]) => (
+              <tr><td><strong>{m.short}</strong> {m.core ? '' : '(supporting)'}</td><td class="g">up to {format(k, m.good)}</td><td class="n">up to {format(k, m.poor)}</td><td class="p">over {format(k, m.poor)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>A page <strong>passes</strong> the Core Web Vitals assessment when LCP, INP and CLS are all good.</p>
+
+      {(['lcp', 'inp', 'cls'] as const).map((k) => (
+        <section>
+          <h2 id={k}>{METRICS[k].name} ({METRICS[k].short})</h2>
+          <p>{METRICS[k].what} Good is {format(k, METRICS[k].good)} or less.</p>
+          <p><strong>Usual fixes:</strong></p>
+          <ul>{fixes[k].map((f) => <li>{f}</li>)}</ul>
+        </section>
+      ))}
+
+      <h2>Lab data and field data</h2>
+      <p><strong>Field data</strong> comes from real Chrome users who visited the page over the last 28 days (the Chrome UX Report). It is what Google uses for search. Small sites often do not have enough visits to get any.</p>
+      <p><strong>Lab data</strong> comes from loading the page once in Lighthouse, on a simulated mid-range phone or desktop. It is available for any page and is useful for finding problems, but it can differ from what visitors see. Lab tests cannot measure INP, because nobody clicks anything; Total Blocking Time is the closest stand-in.</p>
+
+      <h2>Check your site</h2>
+      <p><a href="/">Run a free test</a> to see your Core Web Vitals and what to fix first, or <a href="/compare/">compare with a competitor</a>.</p>
+    </div>
+  </div>
+</Base>

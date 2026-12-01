@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import '../styles/speed.css';
+import { SITE, NAV } from '../data/site.js';
+
+interface Props { title: string; description: string; jsonLd?: object[] }
+const { title, description, jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('/og.png', Astro.site).href;
+const speculation = JSON.stringify({ prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="author" content={SITE.author} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })} />}
+    <script type="speculationrules" set:html={speculation} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 22a11 11 0 1 1 22 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 22 22.5 13" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.6" fill="currentColor"/></svg>
+          <span>{SITE.name}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {NAV.map(([href, label], i) => <a href={href} class={i === 2 ? 'wide' : ''} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
+          <a href={SITE.repo} rel="noopener" class="wide">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-foot">
+      <div class="wrap foot-grid">
+        <div class="foot-about">
+          <p><strong>{SITE.name}</strong> tests how fast a web page loads, using Google's PageSpeed Insights API. Not affiliated with Google.</p>
+          <p>Made by <a href={SITE.authorUrl} rel="author">{SITE.author}</a>. Open source under the MIT licence. <a href={SITE.hub}>More free tools</a>.</p>
+        </div>
+        <div><h2>Tools</h2><ul>{NAV.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></div>
+        <div><h2>More free tools</h2><ul>
+          <li><a href="https://pdf.vivekbhange.tech">Private PDF tools</a></li>
+          <li><a href="https://markdown.vivekbhange.tech">Markdown editor</a></li>
+        </ul></div>
+        <div><h2>About</h2><ul>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href={SITE.repo} rel="noopener">Source on GitHub</a></li>
+          <li><a href={SITE.authorUrl} rel="author">vivekbhange.tech</a></li>
+        </ul></div>
+      </div>
+    </footer>
+  </body>
+</html>

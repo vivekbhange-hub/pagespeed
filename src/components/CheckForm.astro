@@ -1,0 +1,29 @@
+---
+// The test form. mode 'single' checks one address; 'compare' checks two side by side.
+interface Props { mode?: 'single' | 'compare' }
+const { mode = 'single' } = Astro.props;
+const fields = mode === 'compare' ? [['url-a', 'First site', 'yoursite.com'], ['url-b', 'Second site', 'competitor.com']] : [['url', 'Web page address', 'example.com']];
+---
+<form class="check" data-check={mode} novalidate>
+  <div class={`inputs${mode === 'compare' ? ' two' : ''}`}>
+    {fields.map(([id, label, ph]) => (
+      <div class="field">
+        <label for={id}>{label}</label>
+        <input id={id} name={id} type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder={ph} required />
+      </div>
+    ))}
+  </div>
+  <div class="row">
+    <fieldset class="seg">
+      <legend class="sr-only">Device</legend>
+      <label><input type="radio" name="strategy" value="mobile" checked /> <span>Mobile</span></label>
+      <label><input type="radio" name="strategy" value="desktop" /> <span>Desktop</span></label>
+    </fieldset>
+    <button type="submit" class="btn primary big">{mode === 'compare' ? 'Compare' : 'Check speed'}</button>
+  </div>
+</form>
+<div class="results" data-results hidden aria-live="polite"></div>
+
+<script>
+  import '../scripts/check.js';
+</script>

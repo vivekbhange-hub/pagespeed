@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+---
+<Base title={`Privacy | ${SITE.name}`} description="How Page Speed Check handles the addresses you test: they are sent to Google's PageSpeed Insights API, cached for 10 minutes, and not logged or kept.">
+  <div class="narrow">
+    <header class="page-head"><h1>Privacy</h1><p class="lede">Short version: the address you test goes to Google to run the test, and nothing is kept.</p></header>
+    <div class="prose">
+      <h2>What happens when you run a test</h2>
+      <p>Your browser sends the address to this site. This site passes it to Google's PageSpeed Insights API, which loads the page from Google's servers and returns the results. Google's handling of that request is covered by <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. This site is not made by or affiliated with Google.</p>
+      <h2>What this site keeps</h2>
+      <p>The result for each address is cached for 10 minutes so repeat checks are quick and the free quota lasts. It is not logged, stored in a database, or kept after that. A simple counter in memory limits how many tests one network can run per minute; it holds no addresses and is forgotten when the server restarts.</p>
+      <h2>Your recent checks</h2>
+      <p>The list of recent checks is saved in your own browser's local storage and never sent anywhere. Clear it by clearing this site's data in your browser.</p>
+      <h2>Only test public pages</h2>
+      <p>Tests run from Google's servers, so only public pages can be tested. Local and private network addresses are refused. Do not test pages whose address contains private information, such as a password-reset link.</p>
+      <h2>Cookies and tracking</h2>
+      <p>No accounts, no cookies, no advertising and no tracking. The site is hosted on Cloudflare, which keeps standard server logs (such as IP addresses and pages requested) to run and protect the service.</p>
+      <h2>Contact</h2>
+      <p>Made by <a href={SITE.authorUrl} rel="author">{SITE.author}</a>. Questions or problems: open an issue on <a href={`${SITE.repo}/issues`} rel="noopener">GitHub</a>.</p>
+    </div>
+  </div>
+</Base>

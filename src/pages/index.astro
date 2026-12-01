@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import CheckForm from '../components/CheckForm.astro';
+import { SITE, HOME_FAQ } from '../data/site.js';
+
+const title = 'Page Speed Test: Check Core Web Vitals Free | Page Speed Check';
+const description = 'Test how fast any web page loads on mobile and desktop. See performance, accessibility and SEO scores, real-visitor Core Web Vitals, and what to fix first. Free.';
+const ld = [
+  {
+    '@type': 'WebApplication', name: SITE.name, url: `${SITE.origin}/`, description,
+    applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (runs in a web browser)', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl },
+  },
+  { '@type': 'FAQPage', mainEntity: HOME_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={title} description={description} jsonLd={ld}>
+  <div class="narrow">
+    <header class="page-head">
+      <h1>How fast is your website?</h1>
+      <p class="lede">Test any page on mobile or desktop. See its scores, how real visitors experience it, and the fixes that will make the biggest difference.</p>
+    </header>
+    <CheckForm />
+    <section class="recent" data-recent hidden aria-labelledby="recent-h">
+      <h2 id="recent-h">Your recent checks</h2>
+      <ul></ul>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>What you get</h2>
+      <ol class="steps">
+        <li><strong>Four scores out of 100</strong> for performance, accessibility, best practices and SEO, from a Lighthouse test.</li>
+        <li><strong>Core Web Vitals from real visitors</strong>: LCP, INP and CLS over the last 28 days, with a clear pass or fail.</li>
+        <li><strong>What to fix first</strong>, ordered by how much time each fix could save.</li>
+      </ol>
+      <p class="more">Testing against a competitor? <a href="/compare/">Compare two sites side by side</a>. New to the jargon? Read <a href="/core-web-vitals/">Core Web Vitals in plain English</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow">
+      <h2>Questions</h2>
+      <div class="faq">{HOME_FAQ.map((f) => <details name="faq"><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}</div>
+    </div>
+  </section>
+</Base>

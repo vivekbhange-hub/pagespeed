@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+---
+<Base title={`Page not found | ${SITE.name}`} description="This page does not exist.">
+  <div class="narrow"><header class="page-head"><h1>That page does not exist</h1><p class="lede"><a href="/">Check a page's speed</a>, <a href="/compare/">compare two sites</a> or read about <a href="/core-web-vitals/">Core Web Vitals</a>.</p></header></div>
+</Base>

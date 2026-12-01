@@ -1,0 +1,22 @@
+{
+  "name": "pagespeed",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free page speed and Core Web Vitals checker using Google's PageSpeed Insights API: scores, real-user data, lab metrics and the fixes that matter most. Compare two sites and add a README badge.",
+  "author": "Vivek Bhange (https://vivekbhange.tech)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev --port 4370",
+    "build": "astro build",
+    "preview": "astro preview --port 4370",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "astro": "7.4.7"
+  }
+}

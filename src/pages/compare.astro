@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import CheckForm from '../components/CheckForm.astro';
+import { SITE } from '../data/site.js';
+
+const title = 'Compare Website Speed: Two Sites Side by Side | Page Speed Check';
+const description = 'Compare the page speed and Core Web Vitals of two websites side by side, on mobile or desktop. See which is faster and why. Free.';
+const ld = [{ '@type': 'WebApplication', name: `Compare website speed | ${SITE.name}`, url: `${SITE.origin}/compare/`, description, applicationCategory: 'DeveloperApplication', isAccessibleForFree: true, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl } }];
+---
+<Base title={title} description={description} jsonLd={ld}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Compare two websites</h1>
+      <p class="lede">Test your site and a competitor's at the same time, on the same device, and see the scores and Core Web Vitals side by side.</p>
+    </header>
+    <CheckForm mode="compare" />
+  </div>
+  <section class="section">
+    <div class="narrow prose">
+      <h2>Reading the comparison</h2>
+      <p>The lab scores come from one test each, run at the same moment, so they are a fair snapshot but can move a few points between runs. The Core Web Vitals come from real Chrome visitors over 28 days, so they are the better guide to which site people actually find faster, and they are what Google uses in search rankings.</p>
+      <p>If one site has no real-visitor data, it does not get enough Chrome traffic for Google to report it. Compare the lab results instead.</p>
+    </div>
+  </section>
+</Base>
