@@ -63,7 +63,7 @@ test('trim falls back to whole-site data when the page has too little traffic', 
   assert.equal(t.strategy, 'desktop');
 });
 
-const req = (q, ip = '1.2.3.4') => new Request(`https://speed.vivekbhange.tech/api/check?${q}`, { headers: { 'cf-connecting-ip': ip } });
+const req = (q, ip = '1.2.3.4') => new Request(`https://pagespeed.vivekbhange.tech/api/check?${q}`, { headers: { 'cf-connecting-ip': ip } });
 const okFetch = (calls) => async (url) => { calls.push(url); return new Response(JSON.stringify(psiResponse()), { status: 200 }); };
 function memCache() {
   const m = new Map();

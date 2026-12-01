@@ -3,7 +3,7 @@
 **A free page speed and Core Web Vitals checker.**
 Test any public page on mobile or desktop, see how real visitors experience it, and get the fixes that matter most. Uses Google's PageSpeed Insights API; not affiliated with Google.
 
-**Live:** https://speed.vivekbhange.tech
+**Live:** https://pagespeed.vivekbhange.tech
 
 ## What it does
 
@@ -12,7 +12,7 @@ Test any public page on mobile or desktop, see how real visitors experience it, 
 - **Lab metrics** and the **top fixes**, ordered by estimated time saved.
 - **Compare two sites** side by side (`/compare/`).
 - **Shareable results:** `/?url=example.com&strategy=desktop` re-runs the check.
-- **README badge:** `![page speed](https://speed.vivekbhange.tech/badge?url=example.com)`
+- **README badge:** `![page speed](https://pagespeed.vivekbhange.tech/badge?url=example.com)`
 - **Recent checks** remembered in your own browser.
 - A plain-English **Core Web Vitals guide** at `/core-web-vitals/`.
 

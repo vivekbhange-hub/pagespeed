@@ -157,7 +157,7 @@ export async function check(request, env = {}, deps = {}) {
     throw e;
   }
   const strategy = strategyOf(q.get('strategy'));
-  const cacheKey = new Request(`https://cache.speed.vivekbhange.tech/v1/${strategy}?u=${encodeURIComponent(target)}`);
+  const cacheKey = new Request(`https://cache.pagespeed.vivekbhange.tech/v1/${strategy}?u=${encodeURIComponent(target)}`);
   if (cache) {
     const hit = await cache.match(cacheKey);
     if (hit) {
