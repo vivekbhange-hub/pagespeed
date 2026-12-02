@@ -3,9 +3,20 @@ import Base from '../layouts/Base.astro';
 import CheckForm from '../components/CheckForm.astro';
 import { SITE } from '../data/site.js';
 
-const title = 'Compare Website Speed: Two Sites Side by Side | Page Speed Check';
+const title = 'Compare Website Speed Side by Side | Page Speed Check';
 const description = 'Compare the page speed and Core Web Vitals of two websites side by side, on mobile or desktop. See which is faster and why. Free.';
-const ld = [{ '@type': 'WebApplication', name: `Compare website speed | ${SITE.name}`, url: `${SITE.origin}/compare/`, description, applicationCategory: 'DeveloperApplication', isAccessibleForFree: true, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl } }];
+const faq = [
+  { q: 'Why do the scores change each time I test?', a: 'Lab scores come from a single simulated visit, so network and server timing make them move by a few points between runs. Test twice, and trust the Core Web Vitals from real visitors more than any single lab score.' },
+  { q: 'Can I compare two pages on the same site?', a: 'Yes. Comparing your home page with a product or blog page often shows which page type needs work, because pages on one site usually share hosting but not images, fonts or scripts.' },
+];
+const ld = [
+  { '@type': 'WebApplication', name: `Compare website speed | ${SITE.name}`, url: `${SITE.origin}/compare/`, description, applicationCategory: 'DeveloperApplication', isAccessibleForFree: true, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl } },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Compare two websites', item: `${SITE.origin}/compare/` },
+  ] },
+];
 ---
 <Base title={title} description={description} jsonLd={ld}>
   <div class="wrap">
@@ -20,6 +31,18 @@ const ld = [{ '@type': 'WebApplication', name: `Compare website speed | ${SITE.n
       <h2>Reading the comparison</h2>
       <p>The lab scores come from one test each, run at the same moment, so they are a fair snapshot but can move a few points between runs. The Core Web Vitals come from real Chrome visitors over 28 days, so they are the better guide to which site people actually find faster, and they are what Google uses in search rankings.</p>
       <p>If one site has no real-visitor data, it does not get enough Chrome traffic for Google to report it. Compare the lab results instead.</p>
+      <h2>Make it a fair comparison</h2>
+      <ul>
+        <li><strong>Compare like with like.</strong> Your home page against theirs, or your product page against theirs. A text-only page will always beat a page full of photos.</li>
+        <li><strong>Check mobile first.</strong> Google ranks most sites on the mobile version, and mobile results show the real gaps because phones are slower.</li>
+        <li><strong>Test twice.</strong> If the two lab scores are within five points of each other, treat the sites as equal and look at Core Web Vitals instead.</li>
+      </ul>
+      <h2>Why one site is usually faster</h2>
+      <p>The biggest gaps tend to come from a handful of causes: large images that are not resized or served in modern formats, heavy JavaScript from page builders, chat widgets and trackers, web fonts that block the first paint, and slow servers that take a long time to send the first byte. The fixes list under each result shows which of these applies to each site, ranked by the time it would save.</p>
+      <h2>Questions</h2>
+      <div class="faq">
+        {faq.map((f) => <details name="faq"><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
+      </div>
     </div>
   </section>
 </Base>

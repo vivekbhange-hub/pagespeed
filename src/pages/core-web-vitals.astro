@@ -4,14 +4,20 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site.js';
 import { METRICS, format } from '../lib/cwv.js';
 
-const title = 'Core Web Vitals Explained: LCP, INP and CLS | Page Speed Check';
+const title = 'Core Web Vitals Explained: LCP, INP, CLS | Page Speed Check';
 const description = 'What LCP, INP and CLS mean in plain English, the thresholds for good and poor, how Google measures them, and the usual fixes for each.';
 const fixes = {
   lcp: ['Serve the main image in a modern format (AVIF or WebP) at the size it is shown, and give it fetchpriority="high".', 'Do not lazy-load the image at the top of the page.', 'Cut server response time with caching or a CDN.', 'Remove render-blocking CSS and scripts from the top of the page.'],
   inp: ['Break up long JavaScript tasks so the browser can respond between them.', 'Load third-party scripts (chat widgets, trackers) later, or remove ones you do not need.', 'Avoid doing heavy work in click and input handlers; show feedback first, work after.'],
   cls: ['Give every image, video and embed a width and height (or aspect-ratio) so space is reserved.', 'Do not insert banners or ads above content that is already showing.', 'Use font-display: optional or matched fallback fonts so text does not jump when web fonts load.'],
 };
-const ld = [{ '@type': 'TechArticle', headline: 'Core Web Vitals explained: LCP, INP and CLS', description, url: `${SITE.origin}/core-web-vitals/`, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl }, dateModified: SITE.updated }];
+const ld = [
+  { '@type': 'TechArticle', headline: 'Core Web Vitals explained: LCP, INP and CLS', description, url: `${SITE.origin}/core-web-vitals/`, author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl }, dateModified: SITE.updated },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Core Web Vitals explained', item: `${SITE.origin}/core-web-vitals/` },
+  ] },
+];
 ---
 <Base title={title} description={description} jsonLd={ld}>
   <div class="narrow">
