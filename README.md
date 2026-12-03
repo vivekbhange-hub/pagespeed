@@ -18,10 +18,11 @@ Test any public page on mobile or desktop, see how real visitors experience it, 
 
 ## How it works
 
-The page only talks to this site. A Cloudflare Pages Function calls the PageSpeed Insights API and returns a trimmed result.
+The page only talks to this site. A Cloudflare Worker serves the static site and, for `/api/*` and `/badge`, calls the PageSpeed Insights API and returns a trimmed result.
 
 | File | Job |
 |---|---|
+| `worker/index.js` | The Worker entry: sends `/api/check` and `/badge` to the handlers below and everything else to the static files in `dist/`. |
 | `functions/_lib/psi.js` | Validates the address (public http/https only; localhost, private and link-local IPs are refused), calls the API, trims the response to what the page shows, caches it for 10 minutes and applies a light per-IP limit. |
 | `functions/api/check.js` | `GET /api/check?url=…&strategy=mobile|desktop` |
 | `functions/badge.js` | `GET /badge?url=…`: an SVG badge with the mobile performance score. |
@@ -43,16 +44,19 @@ Requires Node 22.23.4 or newer (see `.nvmrc`).
 npm install
 npm test         # URL validation, response trimming, thresholds, caching, errors, badge
 npm run build    # static site in dist/
-npx wrangler pages dev dist   # site plus functions (add PSI_API_KEY to .dev.vars to call Google)
+npx wrangler dev   # site plus the Worker (add PSI_API_KEY=... to a .dev.vars file to call Google)
 ```
 
 ## Deploy
 
-Cloudflare Pages, connected to this repo:
+A Cloudflare Worker with static assets (`wrangler.jsonc`), deployed by Workers Builds from this repo:
 
-- Build command `npm run build`, output folder `dist`, environment variable `NODE_VERSION=22.23.4`.
-- The `functions/` folder is picked up automatically.
-- Add a secret `PSI_API_KEY`: in Google Cloud console, create or pick a project, enable the **PageSpeed Insights API**, then create an API key and restrict it to that API.
+- Build command `npm run build`, deploy command `npx wrangler deploy`, environment variable `NODE_VERSION=22.23.4`. The deploy uploads `dist/` and runs `worker/index.js` for `/api/*` and `/badge`.
+- **API key (required in practice).** Without it the site uses Google's shared quota, which runs out most days, and every check fails with "The free testing quota is used up for now".
+  1. In the Google Cloud console, create or pick a project and enable the **PageSpeed Insights API** (free, no billing needed).
+  2. Under **APIs & Services → Credentials**, create an API key. Restrict it to the PageSpeed Insights API; leave application restrictions at None, because the Worker calls Google from Cloudflare's servers.
+  3. In Cloudflare, open **Workers & Pages → pagespeed → Settings → Variables and Secrets** (the runtime section, not the one under Build) and add a **Secret** named `PSI_API_KEY`. It takes effect at once and survives later deploys.
+- Variables under **Settings → Build** exist only while the site is built, so the key does nothing there.
 
 ## Author
 
